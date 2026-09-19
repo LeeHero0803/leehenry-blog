@@ -172,7 +172,7 @@
 		],
 		[
 			"Cytrogen",
-			"https://cytrogen.icu/",
+			"https://blog.cytrogen.icu/",
 			"https://blog.cytrogen.icu/favicon.png"
 		],
 		[
@@ -229,6 +229,11 @@
 			"LQQ",
 			"https://lqq.ai/",
 			"https://leehenry.top/friends/LQQ.webp"
+		],
+		[
+			"HongLiu 的小站",
+			"https://hongliu.icu",
+			"https://hongliu.icu/image/avator_1.jpg"
 		]
 	]
 }
