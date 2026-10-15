@@ -86,7 +86,7 @@
 	{
 		"type": "cool-sites",
 		"url": "https://www.luming.cool/",
-		"img": "/stamps/luming.gif",
+		"img": "https://www.luming.cool/88x31.gif",
 		"alt": "Cool button for luming.cool"
 	},
 	{
@@ -97,9 +97,9 @@
 	},
 	{
 		"type": "cool-sites",
-		"url": "https://dimden.dev/",
-		"img": "https://dimden.dev/services/images/88x31.gif",
-		"alt": "Cool button for dimden.dev"
+		"url": "https://alanone.top/",
+		"img": "https://media.alanone.top/button-88x31.gif",
+		"alt": "Cool button for alanone.top"
 	},
 	{
 		"type": "cool-sites",
