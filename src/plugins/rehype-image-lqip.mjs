@@ -13,7 +13,7 @@ export function rehypeImageLqip() {
 
 		visit(tree, "element", (node) => {
 			if (node.tagName !== "img") return;
-			const src = node.properties?.src;
+			let src = node.properties?.src;
 			if (!src) return;
 			if (
 				src.startsWith("http") ||
@@ -21,6 +21,14 @@ export function rehypeImageLqip() {
 				src.startsWith("data:")
 			)
 				return;
+
+			// remark-rehype 会把链接路径做百分号编码（空格 %20、中文/· 等），
+			// 解析磁盘路径前必须先解码，否则含这些字符的目录会全部 MISSING。
+			try {
+				src = decodeURIComponent(src);
+			} catch {
+				// 编码不合法时保持原值
+			}
 
 			tasks.push(async () => {
 				const filePath = path.resolve(markdownDir, src);

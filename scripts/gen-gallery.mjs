@@ -3,6 +3,7 @@ import os from "os";
 import path from "path";
 import { execSync } from "child_process";
 import { getCached, setCached } from "./lib/image-cache.mjs";
+import { convertToWebpCached, GALLERY_CACHE_DIR } from "./lib/webp-convert.mjs";
 
 const data = {
 	categories: [
@@ -87,6 +88,42 @@ print(json.dumps(out))
 	return JSON.parse(output.trim());
 }
 
+// ---- WebP 转换：非 webp 图片转码（带缓存），manifest 供构建后落地到 dist ----
+// 已有的 .webp 原样跳过；转出的 webp 比原图大时保留原图。
+const sharp = (await import("sharp")).default;
+const manifest = { entries: [] };
+const finalSrcs = {};
+let convCount = 0;
+let convCached = 0;
+let convKept = 0;
+for (const img of allImages) {
+  finalSrcs[img.path] = img.src;
+  if (/\.webp$/i.test(img.path)) continue;
+
+  const rel = `${img.category}/${path.basename(img.path)}`;
+  const r = await convertToWebpCached(img.path, rel, sharp);
+  if (r.keptOriginal) {
+    // webp 更大：保留原文件、原 URL
+    convKept++;
+    manifest.entries.push({ srcRel: rel, outRel: null, cacheFile: null });
+  } else {
+    r.cached ? convCached++ : convCount++;
+    const outRel = rel.replace(/\.[^.]+$/, ".webp");
+    finalSrcs[img.path] = `/gallery/${outRel}`;
+    manifest.entries.push({ srcRel: rel, outRel, cacheFile: path.basename(r.cacheFile) });
+  }
+}
+fs.mkdirSync(GALLERY_CACHE_DIR, { recursive: true });
+fs.writeFileSync(
+  path.join(GALLERY_CACHE_DIR, "manifest.json"),
+  JSON.stringify(manifest, null, 2),
+);
+if (convCount + convCached + convKept > 0) {
+  console.log(
+    `✓ Gallery WebP：新转换 ${convCount} 张，缓存命中 ${convCached} 张，保留原格式 ${convKept} 张（webp 未更小）`,
+  );
+}
+
 // 先查缓存（按 path + mtime + size 指纹）
 const sizes = new Array(allImages.length);
 const missIndices = [];
@@ -124,7 +161,7 @@ if (missIndices.length > 0) {
 }
 
 data.images = allImages.map((img, i) => ({
-	src: img.src,
+	src: finalSrcs[img.path] ?? img.src,
 	category: img.category,
 	w: sizes[i]?.[0] ?? 0,
 	h: sizes[i]?.[1] ?? 0,

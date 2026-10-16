@@ -140,14 +140,10 @@ REM 2) Local build
 call :step_begin 2 "Local build · 本地构建"
 pushd "%BLOG_DIR%" || (powershell -Command "Write-Host '[ERR] Failed to enter blog directory.' -ForegroundColor Red" & call :fail_choice 2 step2_build)
 
-REM Clean cache and dist before build
-powershell -Command "Write-Host '[INFO] Cleaning cache and dist...' -ForegroundColor Green"
-if exist ".astro" (
-  powershell -Command "Remove-Item -Recurse -Force .astro -ErrorAction SilentlyContinue; Write-Host '[INFO] Cleared .astro cache' -ForegroundColor Green"
-)
-if exist "node_modules\.astro" (
-  powershell -Command "Remove-Item -Recurse -Force node_modules\.astro -ErrorAction SilentlyContinue; Write-Host '[INFO] Cleared node_modules/.astro cache' -ForegroundColor Green"
-)
+REM Clean dist before build. Keep .astro caches so unchanged images are not
+REM re-encoded (cold build ~73s vs warm ~44s). If a build looks stale, run
+REM "pnpm build:clean" once for a full cache rebuild.
+powershell -Command "Write-Host '[INFO] Cleaning dist...' -ForegroundColor Green"
 if exist "dist" (
   powershell -Command "Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue; Write-Host '[INFO] Cleared dist directory' -ForegroundColor Green"
 )
