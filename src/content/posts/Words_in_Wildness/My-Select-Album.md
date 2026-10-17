@@ -51,7 +51,7 @@ unlisted: true
 
 
 
-::music{id="1742058104"}
+::music{query="I Can Do It With a Broken Heart The Tortured Poet Department"}
 
 
 
@@ -67,11 +67,11 @@ unlisted: true
 
 
 
-::music{query="mirrorball"}
+::music{query="mirrorball Taylor Swift"}
 
 
 
-::music{query="champagne problems"}
+::music{query="champagne problems Taylor Swift"}
 
 
 
@@ -83,7 +83,15 @@ unlisted: true
 
 
 
+::music{query="旅行的意义"}
+
+
+
 ::music{query="Ophelia 魏如萱"}
+
+
+
+::music{query="香格里拉 黄玠"}
 
 
 
@@ -123,6 +131,14 @@ unlisted: true
 
 
 
+::music{query="一念之间 在空中"}
+
+
+
+::music{query="值得纪念的垃圾 田馥甄"}
+
+
+
 ::music{query="海鸥"}
 
 
@@ -135,7 +151,7 @@ unlisted: true
 
 
 
-::music{query="才二十三"}
+::music{query="才二十三 梦想家"}
 
 
 
@@ -159,7 +175,7 @@ unlisted: true
 
 
 
-::music{id="1606107536"}
+::music{query="华灯星聚 HOYO-MIX"}
 
 
 
