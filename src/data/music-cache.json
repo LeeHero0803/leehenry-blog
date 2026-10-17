@@ -253,6 +253,20 @@
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/e2/2b/11e22bb4-cc72-e7d4-aac0-06fa019d46da/mzaf_2587148859302446496.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T03:30:01.048Z"
 		},
+		"q::track::hk::cigarette smoke you seem pretty sad for a girl so in love::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/400x400bb.jpg",
+			"title": "cigarette smoke",
+			"artist": "Olivia Rodrigo",
+			"album": "you seem pretty sad for a girl so in love",
+			"genre": "流行樂",
+			"duration": 340943,
+			"trackCount": 13,
+			"link": "https://music.apple.com/hk/album/cigarette-smoke/6779097512?i=6779097762&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/fc/dc/d2fcdc71-8ea3-9808-a5a2-b99cdfdf6f89/mzaf_17523756498011800347.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:38:15.799Z"
+		},
 		"q::track::hk::mirrorball Taylor Swift::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,

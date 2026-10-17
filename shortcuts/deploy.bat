@@ -97,6 +97,10 @@ REM 1) Git commit & push (with repo-scoped proxy)
 call :step_begin 1 "Git commit & push · 提交并推送到远程仓库"
 pushd "%BLOG_DIR%" || (powershell -Command "Write-Host '[ERR] Failed to enter blog directory for git.' -ForegroundColor Red" & call :fail_choice 1 step1_gitpush)
 
+REM ---- refresh music cache before staging repository changes ----
+powershell -Command "Write-Host '[INFO] Running: pnpm gen:music' -ForegroundColor Green"
+call pnpm gen:music || (popd & powershell -Command "Write-Host '[ERR] Music cache generation failed.' -ForegroundColor Red" & call :fail_choice 1 step1_gitpush)
+
 set "DEFAULT_MSG=feat: update new posts"
 set /p COMMIT_MSG="Enter commit message (default: %DEFAULT_MSG%): "
 if "%COMMIT_MSG%"=="" set "COMMIT_MSG=%DEFAULT_MSG%"
