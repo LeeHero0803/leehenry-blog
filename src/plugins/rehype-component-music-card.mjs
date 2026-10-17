@@ -1,16 +1,38 @@
 /// <reference types="mdast" />
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { h } from "hastscript";
+import {
+	musicCacheKey,
+	DEFAULT_COUNTRY,
+	FALLBACK_COUNTRY,
+	ID_LOOKUP_COUNTRY,
+	LASTFM_API_KEY,
+} from "../../scripts/lib/music-shared.mjs";
 
-/** Last.fm public API key (read-only; used for browser-side fallback fetch) */
-const LASTFM_API_KEY = "58fe3069a811c2cc73453bebe83e9dc9";
-/** Second iTunes region tried when the primary region has no song */
-const FALLBACK_COUNTRY = "us";
+/* 音乐缓存由 gen:music 在 astro build 前生成；用 fs 读取（配置链里的 JSON import 会失败；
+   不能用 new URL(..., import.meta.url)，Vite 会把它当资产发射到 dist/_astro） */
+let musicCache = { version: 1, items: {} };
+try {
+	const cachePath = path.resolve(
+		path.dirname(fileURLToPath(import.meta.url)),
+		"../data/music-cache.json",
+	);
+	musicCache = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+} catch {
+	// 缓存缺失时退回浏览器侧降级
+}
 
 /**
  * Music Card directive component.
  *
+ * 构建期缓存（gen-music-cache.mjs 抓取 → src/data/music-cache.json）：
+ *   命中缓存的卡片在构建时直接渲染成纯静态 HTML（无 fetch-waiting，访客零请求）；
+ *   未命中（含抓取失败）时保留浏览器侧三级降级，作为兜底。
+ *
  * Metadata fallback chain (query mode):
- *   1. iTunes primary region (default cn) — search
+ *   1. iTunes primary region (default hk — CN storefront search is dead) — search
  *   2. iTunes US (en) — search
  *   3. Last.fm — track.search + track.getInfo (album.search + album.getInfo)
  * iTunes results are strictly filtered: tracks must be kind=song (music
@@ -25,7 +47,7 @@ const FALLBACK_COUNTRY = "us";
  *   ::music{query="Creep" artist="Radiohead"}          — narrow by artist
  *   ::music{query="晴天" album="叶惠美"}               — narrow by album
  *   ::music{query="OK Computer" type="album"}
- *   ::music{id="1440833674"}                           — exact iTunes ID (primary → US, no Last.fm)
+ *   ::music{id="1440833674"}                           — exact iTunes ID (primary → US → CN, no Last.fm)
  *   ::music{query="Creep" country="us"}                — override primary store locale
  *
  * Manual mode (zero API):
@@ -47,7 +69,7 @@ export function MusicCardComponent(properties, children) {
 		preview,
 		link,
 		type = "track",
-		country = "cn",
+		country = DEFAULT_COUNTRY,
 	} = properties;
 
 	if (!query && !itunesId && !title)
@@ -59,34 +81,82 @@ export function MusicCardComponent(properties, children) {
 	const isManual = !query && !itunesId;
 	const isAlbum = type === "album";
 
-	const coverEl = h(`div#${id}-cover`, { class: "mc-cover" });
+	/* 构建期缓存命中：直接用缓存数据渲染纯静态卡片 */
+	let cachedItem = null;
+	if (!isManual) {
+		const key = musicCacheKey(properties);
+		cachedItem = (key && musicCache.items && musicCache.items[key]) || null;
+	}
+
+	const coverProps = cachedItem && cachedItem.cover
+		? {
+				class: "mc-cover",
+				style: `background-image:url("${cachedItem.cover}")`,
+			}
+		: { class: "mc-cover" };
+	if (cachedItem && cachedItem.cover) coverProps.style += ";background-color:transparent;";
+	const coverEl = h(`div#${id}-cover`, coverProps);
 	const coverWrapEl = h(
 		`div#${id}-cover-wrap`,
 		{
-			class: `mc-cover-wrap${isManual ? (isAlbum ? " mc-wrap-album" : " mc-wrap-single") : ""}`,
+			class: `mc-cover-wrap${
+				isManual || cachedItem
+					? (cachedItem?.isAlbum ?? isAlbum)
+						? " mc-wrap-album"
+						: " mc-wrap-single"
+					: ""
+			}`,
 		},
 		[coverEl],
 	);
-	const titleEl = h(
-		`div#${id}-title`,
-		{ class: "mc-title" },
-		isManual ? title || "···" : "···",
-	);
-	const artistEl = h(
-		`div#${id}-artist`,
-		{ class: "mc-artist" },
-		isManual ? artist || "" : "···",
-	);
-	const metaEl = h(
-		`div#${id}-meta`,
-		{ class: "mc-meta" },
-		isManual ? album || "" : "···",
-	);
+
+	const titleChildren = [];
+	if (isManual) {
+		titleChildren.push(title || "···");
+	} else if (cachedItem) {
+		titleChildren.push(cachedItem.title || "");
+		titleChildren.push(
+			h("span", { class: "mc-type-badge" }, cachedItem.isAlbum ? "Album" : "Single"),
+		);
+	} else {
+		titleChildren.push("···");
+	}
+	const titleEl = h(`div#${id}-title`, { class: "mc-title" }, titleChildren);
+
+	const artistChildren = [];
+	if (isManual) {
+		artistChildren.push(artist || "");
+	} else if (cachedItem) {
+		artistChildren.push(cachedItem.artist || "");
+		if (!cachedItem.isAlbum && cachedItem.album) {
+			artistChildren.push(h("span", { class: "mc-album-ref" }, cachedItem.album));
+		}
+	} else {
+		artistChildren.push("···");
+	}
+	const artistEl = h(`div#${id}-artist`, { class: "mc-artist" }, artistChildren);
+
+	const metaText = buildMetaText(isManual, cachedItem, album);
+	const metaEl = h(`div#${id}-meta`, { class: "mc-meta" }, metaText);
 	const audioEl = h(`audio#${id}-audio`, { preload: "none" });
 
+	/* 静态卡片（手动模式 / 缓存命中）的链接信息 */
+	const staticLink = isManual
+		? link || "#"
+		: cachedItem
+			? cachedItem.link || "#"
+			: "#";
+	const staticLfm = cachedItem && cachedItem.source === "lastfm";
+	const staticTip = isManual
+		? "在 Apple Music 打开"
+		: staticLfm
+			? "在 Last.fm 查看"
+			: "在 Apple Music 打开";
+
 	// Left action: play button (tracks only), wrapped with tooltip
+	const albumFlag = cachedItem ? cachedItem.isAlbum : isAlbum;
 	const leftAction =
-		type === "album"
+		albumFlag
 			? null
 			: h("span", { class: "mc-btn-wrap" }, [
 					h(
@@ -102,25 +172,27 @@ export function MusicCardComponent(properties, children) {
 					h("span", { class: "mc-btn-tip" }, "试听 30s"),
 				]);
 
-	// Apple Music link button (href set by JS), wrapped with tooltip
+	// Apple Music / Last.fm link button (href set by JS for runtime cards), wrapped with tooltip
 	const amLink = h("span", { class: "mc-btn-wrap" }, [
 		h(
 			`a#${id}-link`,
 			{
-				class: "mc-amlink no-styling",
-				href: isManual ? link || "#" : "#",
+				class: `mc-amlink no-styling${staticLfm ? " mc-lfm" : ""}`,
+				href: staticLink,
 				target: "_blank",
 				rel: "noopener noreferrer",
-				"aria-label": "Open in Apple Music",
+				"aria-label": "Open in music service",
 			},
 			[h("span", { class: "mc-amlink-icon" })],
 		),
-		h("span", { class: "mc-btn-tip" }, "在 Apple Music 打开"),
+		h("span", { class: "mc-btn-tip" }, staticTip),
 	]);
 
 	const card = h(
 		`div#${id}-card`,
-		{ class: `card-music${isManual ? "" : " fetch-waiting"}` },
+		{
+			class: `card-music${isManual || cachedItem ? "" : " fetch-waiting"}`,
+		},
 		[
 			coverWrapEl,
 			h("div", { class: "mc-body" }, [titleEl, artistEl, metaEl]),
@@ -160,9 +232,11 @@ if (!window._mcPlayer) {
 
 	const mainScript = isManual
 		? buildManualScript(id, { cover, preview, link })
-		: itunesId
-			? buildLookupScript(id, itunesId, type, country)
-			: buildFetchScript(id, query, artist, album, type, country);
+		: cachedItem
+			? buildStaticScript(id, cachedItem)
+			: itunesId
+				? buildLookupScript(id, itunesId, type, country)
+				: buildFetchScript(id, query, artist, album, type, country);
 
 	const scriptEl = h(
 		`script#${id}-script`,
@@ -181,6 +255,30 @@ function buildManualScript(id, { cover, preview, link }) {
   window._mcPlayer('${id}', ${preview ? JSON.stringify(preview) : "null"});
   document.getElementById('${id}-card').classList.remove('fetch-waiting');
 })();`;
+}
+
+/** 构建期缓存命中：纯静态卡片，只绑定播放按钮，不发任何网络请求 */
+function buildStaticScript(id, item) {
+	return `
+(function() {
+  window._mcPlayer('${id}', ${JSON.stringify(item.preview || "")});
+})();`;
+}
+
+/** 静态卡片 meta 行：genre · 曲目数 / 时长（与浏览器 applyItem 一致） */
+function buildMetaText(isManual, item, manualAlbum) {
+	if (isManual) return manualAlbum || "";
+	if (!item) return "···";
+	const meta = [];
+	if (item.genre) meta.push(item.genre);
+	if (item.isAlbum) {
+		if (item.trackCount) meta.push(`${item.trackCount} tracks`);
+	} else if (item.duration) {
+		const m = Math.floor(item.duration / 60000);
+		const s = Math.floor((item.duration % 60000) / 1000);
+		meta.push(`${m}:${s < 10 ? "0" : ""}${s}`);
+	}
+	return meta.join(" · ");
 }
 
 /* ── Browser-side runtime: normalizers + fetchers (injected per auto card) ── */
@@ -430,29 +528,36 @@ function buildFetchScript(id, query, artist, album, type, country) {
 
 /**
  * ID mode — numeric iTunes ID. Last.fm keys on MBID and cannot map a numeric
- * iTunes ID, so fallback is primary region → US only.
+ * iTunes ID, so fallback is primary region → US → CN (CN lookup stays alive
+ * and covers storefront-exclusive tracks).
  */
 function buildLookupScript(id, itunesId, type, country) {
 	const isAlbum = type === "album";
 	const extra = isAlbum ? "&entity=song" : "";
+	const countries = [country, FALLBACK_COUNTRY, ID_LOOKUP_COUNTRY]
+		.filter((c, i, arr) => arr.indexOf(c) === i);
 	return `
 (function() {
   ${browserRuntimeSnippet()}
   ${applyItemSnippet(id)}
   ${failCardSnippet(id)}
   var isAlbum = ${isAlbum};
+  var countries = ${JSON.stringify(countries)};
   (async function() {
-    var main = await itunesLookup(${JSON.stringify(itunesId)}, ${JSON.stringify(extra)}, ${JSON.stringify(country)}, ${isAlbum});
-    if (main) {
+    for (var i = 0; i < countries.length; i++) {
+      var main = await itunesLookup(${JSON.stringify(itunesId)}, ${JSON.stringify(extra)}, countries[i], isAlbum);
+      if (!main) continue;
       if (!isAlbum && !main.preview) {
-        var usPreview = await itunesLookup(${JSON.stringify(itunesId)}, '', ${JSON.stringify(FALLBACK_COUNTRY)}, false);
-        if (usPreview && usPreview.preview) main.preview = usPreview.preview;
+        var borrow = ['${FALLBACK_COUNTRY}', '${DEFAULT_COUNTRY}'];
+        for (var j = 0; j < borrow.length; j++) {
+          if (borrow[j] === countries[i]) continue;
+          var alt = await itunesLookup(${JSON.stringify(itunesId)}, '', borrow[j], false);
+          if (alt && alt.preview) { main.preview = alt.preview; break; }
+        }
       }
       applyItem(main);
       return;
     }
-    var us = await itunesLookup(${JSON.stringify(itunesId)}, ${JSON.stringify(extra)}, ${JSON.stringify(FALLBACK_COUNTRY)}, ${isAlbum});
-    if (us) { applyItem(us); return; }
     failCard();
   })();
 })();`;
