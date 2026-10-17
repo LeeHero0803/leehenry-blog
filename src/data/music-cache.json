@@ -15,34 +15,6 @@
 			"preview": "",
 			"cachedAt": "2026-10-17T02:36:48.012Z"
 		},
-		"id::track::hk::1606107536": {
-			"source": "itunes-cn",
-			"isAlbum": false,
-			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/3c/25/133c25d6-2e97-8df4-d6b9-203c05fb58fd/cover.jpg/400x400bb.jpg",
-			"title": "华灯星聚",
-			"artist": "HOYO-MiX",
-			"album": "原神-「飞彩镌流年」游戏原声EP专辑 (游戏《原神》原声音乐) - Single",
-			"genre": "原声音乐",
-			"duration": 248021,
-			"trackCount": 2,
-			"link": "https://music.apple.com/cn/album/%E5%8D%8E%E7%81%AF%E6%98%9F%E8%81%9A/1606107530?i=1606107536&uo=4",
-			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/10/84/d0108467-7455-8c17-93df-e16b9a9c17c0/mzaf_17209319054497364412.plus.aac.p.m4a",
-			"cachedAt": "2026-10-17T02:41:37.432Z"
-		},
-		"id::track::hk::1742058104": {
-			"source": "itunes-hk",
-			"isAlbum": false,
-			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/86/59/a486593a-53c9-1c2a-5122-8f25339f7359/24UMGIM44778.rgb.jpg/400x400bb.jpg",
-			"title": "I Can Do It With a Broken Heart",
-			"artist": "Taylor Swift",
-			"album": "THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY",
-			"genre": "流行樂",
-			"duration": 218005,
-			"trackCount": 31,
-			"link": "https://music.apple.com/hk/album/i-can-do-it-with-a-broken-heart/1742057774?i=1742058104&uo=4",
-			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/db/95/0ddb9503-0feb-b305-faec-18d35e94e091/mzaf_4371743076557902119.plus.aac.p.m4a",
-			"cachedAt": "2026-10-17T02:37:11.781Z"
-		},
 		"q::album::hk::C418::::": {
 			"source": "itunes-hk",
 			"isAlbum": true,
@@ -183,6 +155,20 @@
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/84/79/52847994-a890-4f4b-463d-b045405537d1/mzaf_4447236605629870043.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:38:56.565Z"
 		},
+		"q::track::hk::I Can Do It With a Broken Heart The Tortured Poet Department::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/8a/8d/a38a8de5-ae11-154c-dca5-221e6549caee/24UMGIM44778.rgb.jpg/400x400bb.jpg",
+			"title": "I Can Do It With a Broken Heart",
+			"artist": "Taylor Swift",
+			"album": "THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY",
+			"genre": "流行樂",
+			"duration": 218005,
+			"trackCount": 31,
+			"link": "https://music.apple.com/hk/album/i-can-do-it-with-a-broken-heart/1742073690?i=1742074914&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/c8/a2/82c8a2f5-babe-e2d2-2ac3-4a8e94f5bf9e/mzaf_13697334578029522014.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:29:54.387Z"
+		},
 		"q::track::hk::I Will Overcome.::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,
@@ -253,33 +239,33 @@
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/31/d3/3431d34e-847f-5d66-df83-0bce688d997e/mzaf_18106743962423782018.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:37:08.490Z"
 		},
-		"q::track::hk::champagne problems::::": {
+		"q::track::hk::champagne problems Taylor Swift::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,
-			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a1/09/bc/a109bc6a-21d2-53c5-248a-be19b20ba9da/20UMGIM53351.rgb.jpg/400x400bb.jpg",
-			"title": "Champagne Problems",
-			"artist": "Katy Perry",
-			"album": "Smile",
-			"genre": "流行樂",
-			"duration": 196218,
-			"trackCount": 11,
-			"link": "https://music.apple.com/hk/album/champagne-problems/1522811732?i=1522812321&uo=4",
-			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/fd/78/f7fd780e-dbf0-fead-03dc-e6b4623d35eb/mzaf_2056370491897765787.plus.aac.p.m4a",
-			"cachedAt": "2026-10-17T02:37:28.753Z"
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/18/93/99/189399a7-95e1-324b-e40a-bd9e3ea22a95/20UM1IM14847.rgb.jpg/400x400bb.jpg",
+			"title": "champagne problems",
+			"artist": "Taylor Swift",
+			"album": "evermore (deluxe version)",
+			"genre": "另類音樂",
+			"duration": 244000,
+			"trackCount": 17,
+			"link": "https://music.apple.com/hk/album/champagne-problems/1547316125?i=1547316394&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/e2/2b/11e22bb4-cc72-e7d4-aac0-06fa019d46da/mzaf_2587148859302446496.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:01.048Z"
 		},
-		"q::track::hk::mirrorball::::": {
+		"q::track::hk::mirrorball Taylor Swift::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,
-			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7c/04/ba/7c04ba17-2ff8-21b3-0ac0-7d141f86e924/20UMGIM64216.rgb.jpg/400x400bb.jpg",
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/80/dc/b580dca0-349d-036b-e09b-bd849f6affd8/20UMGIM64216.rgb.jpg/400x400bb.jpg",
 			"title": "mirrorball",
 			"artist": "Taylor Swift",
-			"album": "folklore",
+			"album": "folklore (deluxe version)",
 			"genre": "另類音樂",
 			"duration": 208978,
-			"trackCount": 16,
-			"link": "https://music.apple.com/hk/album/mirrorball/1524793738?i=1524793904&uo=4",
-			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/2d/aa/7a2daade-83e3-adb0-fb25-fe20222048f7/mzaf_9666965367070228287.plus.aac.p.m4a",
-			"cachedAt": "2026-10-17T02:37:25.359Z"
+			"trackCount": 17,
+			"link": "https://music.apple.com/hk/album/mirrorball/1528112358?i=1528112366&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5e/29/9c/5e299c7c-a9db-0c4a-57a9-c21b14a84c43/mzaf_7878365978509799493.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:29:57.710Z"
 		},
 		"q::track::hk::otherside Minecraft::::": {
 			"source": "itunes-hk",
@@ -393,6 +379,34 @@
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/25/44/2f254475-4045-9bf4-4b89-561d34a9d2e3/mzaf_4351370027499629978.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:39:03.803Z"
 		},
+		"q::track::hk::一念之间 在空中::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/ae/bf/a2aebf12-96d6-d132-3f7f-d0073541dc3c/196873592336.jpg/400x400bb.jpg",
+			"title": "一念之間-在空中",
+			"artist": "齊豫 & 吳青峰",
+			"album": "一念之間 - Single",
+			"genre": "國語流行樂",
+			"duration": 243453,
+			"trackCount": 2,
+			"link": "https://music.apple.com/hk/album/%E4%B8%80%E5%BF%B5%E4%B9%8B%E9%96%93-%E5%9C%A8%E7%A9%BA%E4%B8%AD/1838378700?i=1838378702&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/c6/51/c2c65194-4ab7-8ff0-9d8d-684bd37df5e2/mzaf_3467333500494475431.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:11.094Z"
+		},
+		"q::track::hk::值得纪念的垃圾 田馥甄::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/400x400bb.jpg",
+			"title": "值得紀念的垃圾",
+			"artist": "田馥甄",
+			"album": "要去什麼地方",
+			"genre": "國語流行樂",
+			"duration": 245667,
+			"trackCount": 10,
+			"link": "https://music.apple.com/hk/album/%E5%80%BC%E5%BE%97%E7%B4%80%E5%BF%B5%E7%9A%84%E5%9E%83%E5%9C%BE/6812635395?i=6812635404&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/5b/5b/fd5b5b00-6513-ad10-d7ca-6665be25389d/mzaf_10401924669024265344.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:14.431Z"
+		},
 		"q::track::hk::关于我爱你 张悬::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,
@@ -406,6 +420,20 @@
 			"link": "https://music.apple.com/hk/album/%E9%97%9C%E6%96%BC%E6%88%91%E6%84%9B%E4%BD%A0/317557859?i=317557860&uo=4",
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/09/a1/7f/09a17fe2-20ba-a8ec-6c53-09ae176bb3de/mzaf_9155462909043371125.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:37:48.928Z"
+		},
+		"q::track::hk::华灯星聚 HOYO-MIX::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/16/58/ff/1658ff5c-8745-bfdd-418a-4b2fac560d57/cover.jpg/400x400bb.jpg",
+			"title": "华灯星聚 (遊戲《原神》「飛彩鐫流年」原聲帶EP)",
+			"artist": "HOYO-MiX",
+			"album": "原神-「飛彩鐫流年」原聲帶EP (遊戲《原神》原聲音樂) - Single",
+			"genre": "原聲配樂",
+			"duration": 248021,
+			"trackCount": 3,
+			"link": "https://music.apple.com/hk/album/%E5%8D%8E%E7%81%AF%E6%98%9F%E8%81%9A-%E9%81%8A%E6%88%B2-%E5%8E%9F%E7%A5%9E-%E9%A3%9B%E5%BD%A9%E9%90%AB%E6%B5%81%E5%B9%B4-%E5%8E%9F%E8%81%B2%E5%B8%B6ep/1606690719?i=1606690727&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/91/b9/08/91b90835-4324-9a02-6ac0-6772b33ac7fe/mzaf_9785092619446618126.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:21.127Z"
 		},
 		"q::track::hk::台北某个地方::::": {
 			"source": "itunes-hk",
@@ -561,19 +589,19 @@
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/b4/ee/4db4ee87-b54c-addd-81ae-f78237cf8341/mzaf_3409262964792379010.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:38:06.099Z"
 		},
-		"q::track::hk::才二十三::::": {
+		"q::track::hk::才二十三 梦想家::::": {
 			"source": "itunes-hk",
 			"isAlbum": false,
-			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/f2/97/63f29765-3167-56b1-24ad-26dd5699a76e/5021732466365.jpg/400x400bb.jpg",
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/1b/dc/6a1bdcc8-ff18-3ddc-5e31-2d65267fbaeb/5034644139906.jpg/400x400bb.jpg",
 			"title": "才二十三",
 			"artist": "方大同",
-			"album": "才二十三 - Single",
+			"album": "夢想家 The Dreamer",
 			"genre": "國語流行樂",
 			"duration": 224499,
-			"trackCount": 1,
-			"link": "https://music.apple.com/hk/album/%E6%89%8D%E4%BA%8C%E5%8D%81%E4%B8%89/1762980605?i=1762980607&uo=4",
-			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/6b/83/9e6b8333-59b4-c3da-4e91-8ea06b99238e/mzaf_2099850069466053934.plus.aac.p.m4a",
-			"cachedAt": "2026-10-17T02:38:22.977Z"
+			"trackCount": 10,
+			"link": "https://music.apple.com/hk/album/%E6%89%8D%E4%BA%8C%E5%8D%81%E4%B8%89/1772124855?i=1772125106&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/8a/1a/228a1a0d-1771-f89d-7043-d97e2b5f0839/mzaf_5660635904502637379.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:17.760Z"
 		},
 		"q::track::hk::搬家::::": {
 			"source": "itunes-hk",
@@ -588,6 +616,20 @@
 			"link": "https://music.apple.com/hk/album/%E6%90%AC%E5%AE%B6/1827444887?i=1827444889&uo=4",
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/cb/86/c9cb86c7-7b18-f61c-8b39-f69fd89ad5fa/mzaf_9089506887742366289.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:37:55.646Z"
+		},
+		"q::track::hk::旅行的意义::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/c5/c5/b9/c5c5b9a5-7b08-1579-950e-6ad69d8f105a/2005_9-_1400.jpg/400x400bb.jpg",
+			"title": "旅行的意義",
+			"artist": "陳綺貞",
+			"album": "華麗的冒險",
+			"genre": "國語流行樂",
+			"duration": 256707,
+			"trackCount": 11,
+			"link": "https://music.apple.com/hk/album/%E6%97%85%E8%A1%8C%E7%9A%84%E6%84%8F%E7%BE%A9/818157917?i=818157965&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/e1/5b/67e15b76-dac8-016b-13b6-ce9bd61faa29/mzaf_5991988435980104155.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:04.389Z"
 		},
 		"q::track::hk::极美::::": {
 			"source": "itunes-hk",
@@ -700,6 +742,20 @@
 			"link": "https://music.apple.com/hk/album/%E9%A2%A8%E8%A1%A3/1440901467?i=1440901471&uo=4",
 			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/03/c6/e603c6c8-f39e-83dc-da2d-df16ec61c677/mzaf_7997443692342386297.plus.aac.p.m4a",
 			"cachedAt": "2026-10-17T02:37:52.286Z"
+		},
+		"q::track::hk::香格里拉 黄玠::::": {
+			"source": "itunes-hk",
+			"isAlbum": false,
+			"cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/de/a3/5cdea3e9-e85f-7dfa-16c3-772e20170939/888003855571.jpg/400x400bb.jpg",
+			"title": "香格里拉",
+			"artist": "黃玠",
+			"album": "綠色的日子 - EP",
+			"genre": "唱作歌手",
+			"duration": 250627,
+			"trackCount": 6,
+			"link": "https://music.apple.com/hk/album/%E9%A6%99%E6%A0%BC%E9%87%8C%E6%8B%89/6766850211?i=6766850224&uo=4",
+			"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/37/1c/36371ce9-bbd4-6b6b-1df8-b530c3d95ec6/mzaf_17118289147903347560.plus.aac.p.m4a",
+			"cachedAt": "2026-10-17T03:30:07.755Z"
 		},
 		"q::track::us::Creep::Radiohead::": {
 			"source": "itunes-us",
