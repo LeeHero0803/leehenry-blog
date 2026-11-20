@@ -162,7 +162,8 @@
 		"url": "https://limboy.me/",
 		"desc": "正在努力成为一个合格的独立创作者",
 		"avatar": "/friends/LB.png",
-		"category": "stash"
+		"category": "stash",
+		"hidden": true
 	},
 	{
 		"name": "Owen",
