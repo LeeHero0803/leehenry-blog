@@ -469,5 +469,12 @@
 		"desc": "我用全部记忆写下，你此刻的盛大",
 		"avatar": "https://blog.tonks.top/assets/home/home.png",
 		"category": "online"
+	},
+	{
+		"name": "Lunatica的午后",
+		"url": "https://misslunatica.de/",
+		"desc": "我不是天使，我是女巫",
+		"avatar": "https://misslunatica.de/lunatica-logo-white-bg.png",
+		"category": "online"
 	}
 ]
