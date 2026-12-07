@@ -10,29 +10,14 @@ const totalHuman =
 	stats?.totalHumanReadable ??
 	(typeof stats?.totalZhChars === "number" ? `${stats.totalZhChars} 字` : null);
 
+// 只输出绝对日期（如 `11.29 上午`），「今日 / 昨日」一律交给浏览器端脚本按访客本地日期覆盖。
+// 构建时的「今日」一旦烤进 HTML 就永远是构建当天，不执行 JS 时会撒谎。
 function formatGeneratedAt(str: string): string {
 	const [datePart, timePart] = str.split(" ");
 	const h = parseInt(timePart);
 	const period = h < 6 ? "凌晨" : h < 12 ? "上午" : h < 18 ? "下午" : "晚间";
-	const [y, m, d] = datePart.split("-").map(Number);
-	const nowCST = new Date(
-		new Date().toLocaleString("en-US", { timeZone: "Asia/Shanghai" }),
-	);
-	const [ty, tm, td] = [
-		nowCST.getFullYear(),
-		nowCST.getMonth() + 1,
-		nowCST.getDate(),
-	];
-	if (y === ty && m === tm && d === td) return `今日${period}`;
-	const yest = new Date(nowCST);
-	yest.setDate(yest.getDate() - 1);
-	if (
-		y === yest.getFullYear() &&
-		m === yest.getMonth() + 1 &&
-		d === yest.getDate()
-	)
-		return `昨日${period}`;
-	return `${m}月${d}日${period}`;
+	const [, m, d] = datePart.split("-").map(Number);
+	return `${m}.${d} ${period}`;
 }
 const generatedAtFmt = formatGeneratedAt(stats.generatedAt);
 ---
@@ -50,7 +35,7 @@ const generatedAtFmt = formatGeneratedAt(stats.generatedAt);
       <span class="sep">·</span>
       <span>合记&thinsp;<b>{totalHuman ?? "—"}</b></span>
       <span class="sep">·</span>
-      <span>修葺&thinsp;<b id="footer-generated" data-ts={stats.generatedAt}>{generatedAtFmt}</b></span>
+      <span>修葺&thinsp;<b class="footer-generated" data-ts={stats.generatedAt}>{generatedAtFmt}</b></span>
     </div>
   </div>
 
@@ -229,8 +214,11 @@ const generatedAtFmt = formatGeneratedAt(stats.generatedAt);
     if (diff === 1) return "昨日" + period;
     return d[1] + "." + d[2] + " " + period;
   }
-  var genEl = document.getElementById("footer-generated");
-  if (genEl && genEl.dataset.ts) genEl.textContent = formatGeneratedAt(genEl.dataset.ts);
+  // 页面上有桌面 / 移动两份 footer（MainGridLayout 各渲染一次），必须全部更新，
+  // 否则窄屏可见的那一份会一直停在构建时烤进去的文案。
+  document.querySelectorAll<HTMLElement>(".footer-generated").forEach(function(el) {
+    if (el.dataset.ts) el.textContent = formatGeneratedAt(el.dataset.ts);
+  });
 
   function loadStats() {
     fetch('https://twikoo.leehenry.top/stats/')
