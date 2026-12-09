@@ -119,9 +119,9 @@
 	},
 	{
 		"name": "笔墨迹 Blogs·CN",
-		"url": "https://blogscn.fun/",
+		"url": "https://bimoji.cn/",
 		"desc": "致敬还在写博客的我们",
-		"avatar": "https://photo.xiangming.site/img/blogscn_icon.png",
+		"avatar": "https://img.bimoji.cn/img/blogscn_icon.png",
 		"category": "org"
 	},
 	{
@@ -223,9 +223,10 @@
 	},
 	{
 		"name": "cry4o4N0tFound",
-		"url": "https://cry4o4n0tfound.cn",
-		"desc": "Just Study for Fun✨",
-		"avatar": "https://picture.cry4o4n0tfound.cn/cry.webp",
+		"url": "https://cry4fun.com",
+		"rss": "https://cry4fun.com/atom.xml",
+		"desc": "Just for Fun✨",
+		"avatar": "https://picture.cry4fun.com/cry.webp",
 		"category": "online"
 	},
 	{
