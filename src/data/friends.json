@@ -177,8 +177,7 @@
 		"url": "https://skywt.cn/",
 		"desc": "理想主義，我還年輕",
 		"avatar": "https://upload.storeweb.cn/upload/site/logo/1376/8aa06adad607fb7aceb90b439c8f9b92.jpg",
-		"category": "stash",
-		"badge": "stale"
+		"category": "stash"
 	},
 	{
 		"name": "谢谢所有的鱼",
@@ -434,7 +433,8 @@
 		"rss": "https://hanchan.vip/posts/feed.atom",
 		"desc": "I love you and I’m not an artist",
 		"avatar": "https://hanchan.vip/avatar.webp",
-		"category": "online"
+		"category": "online",
+		"hidden": true
 	},
 	{
 		"name": "CQ-Pedia",
@@ -476,6 +476,20 @@
 		"url": "https://misslunatica.de/",
 		"desc": "我不是天使，我是女巫",
 		"avatar": "https://misslunatica.de/lunatica-logo-white-bg.png",
+		"category": "online"
+	},
+	{
+		"name": "星屿记",
+		"url": "https://fasgt.cn",
+		"desc": "以星球为坐标，记录漫游与日常的微光",
+		"avatar": "https://q1.qlogo.cn/g?b=qq&nk=1339928861&s=640",
+		"category": "online"
+	},
+	{
+		"name": "一杯为品",
+		"url": "https://www.inkem.space/",
+		"desc": "二杯三杯也无妨",
+		"avatar": "https://www.inkem.space/images/avatar.webp",
 		"category": "online"
 	}
 ]
