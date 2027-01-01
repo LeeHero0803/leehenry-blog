@@ -491,5 +491,12 @@
 		"desc": "二杯三杯也无妨",
 		"avatar": "https://www.inkem.space/images/avatar.webp",
 		"category": "online"
+	},
+	{
+		"name": "liWanr",
+		"url": "https://liWanr.com",
+		"desc": "Every nobody is Somebody",
+		"avatar": "https://liwanr.com/assets/avatar.webp",
+		"category": "online"
 	}
 ]
