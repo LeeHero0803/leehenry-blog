@@ -1,34 +1,33 @@
 <script lang="ts">
-import { onMount } from "svelte";
 import { titleSplitConfig } from "../config";
 import { splitTitle } from "../utils/title-utils";
 import { getPostUrlBySlug } from "../utils/url-utils";
 
-export let tags: string[];
-export let categories: string[];
 export let sortedPosts: Post[] = [];
-
-const params = new URLSearchParams(window.location.search);
-tags = params.has("tag") ? params.getAll("tag") : [];
-categories = params.has("category") ? params.getAll("category") : [];
-const uncategorized = params.get("uncategorized");
 
 interface Post {
 	slug: string;
 	data: {
 		title: string;
 		tags: string[];
-		category?: string;
+		category?: string | null;
 		published: Date;
 	};
 }
 
-interface Group {
-	year: number;
-	posts: Post[];
+// 输入已按发表时间倒序排列，Map 保留年份首次出现的顺序。
+function groupByYear(posts: Post[]) {
+	const grouped = new Map<number, Post[]>();
+	for (const post of posts) {
+		const year = post.data.published.getFullYear();
+		const group = grouped.get(year);
+		if (group) group.push(post);
+		else grouped.set(year, [post]);
+	}
+	return Array.from(grouped, ([year, posts]) => ({ year, posts }));
 }
 
-let groups: Group[] = [];
+$: groups = groupByYear(sortedPosts);
 
 function formatDate(date: Date) {
 	const month = (date.getMonth() + 1).toString().padStart(2, "0");
@@ -39,54 +38,11 @@ function formatDate(date: Date) {
 function formatTag(tagList: string[]) {
 	return tagList.map((t) => `#${t}`).join(" ");
 }
-
-onMount(async () => {
-	let filteredPosts: Post[] = sortedPosts;
-
-	if (tags.length > 0) {
-		filteredPosts = filteredPosts.filter(
-			(post) =>
-				Array.isArray(post.data.tags) &&
-				post.data.tags.some((tag) => tags.includes(tag)),
-		);
-	}
-
-	if (categories.length > 0) {
-		filteredPosts = filteredPosts.filter(
-			(post) => post.data.category && categories.includes(post.data.category),
-		);
-	}
-
-	if (uncategorized) {
-		filteredPosts = filteredPosts.filter((post) => !post.data.category);
-	}
-
-	const grouped = filteredPosts.reduce(
-		(acc, post) => {
-			const year = post.data.published.getFullYear();
-			if (!acc[year]) {
-				acc[year] = [];
-			}
-			acc[year].push(post);
-			return acc;
-		},
-		{} as Record<number, Post[]>,
-	);
-
-	const groupedPostsArray = Object.keys(grouped).map((yearStr) => ({
-		year: Number.parseInt(yearStr),
-		posts: grouped[Number.parseInt(yearStr)],
-	}));
-
-	groupedPostsArray.sort((a, b) => b.year - a.year);
-
-	groups = groupedPostsArray;
-});
 </script>
 
-<div class="card-base px-8 py-6">
+<div id="archive-list" class="card-base px-8 py-6">
     {#each groups as group}
-        <div>
+        <div data-archive-year={group.year}>
             <div class="flex flex-row w-full items-center h-[3.75rem]">
                 <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75">
                     {group.year}
@@ -97,15 +53,18 @@ onMount(async () => {
                   -outline-offset-[2px] z-50 outline-3"
                     ></div>
                 </div>
-                <div class="w-[70%] md:w-[80%] transition text-left text-50">
+                <div data-archive-count class="w-[70%] md:w-[80%] transition text-left text-50">
                     {group.posts.length} 篇文章
                 </div>
             </div>
 
             {#each group.posts as post}
+                {@const parts = titleSplitConfig.enable ? splitTitle(post.data.title) : null}
                 <a
                         href={getPostUrlBySlug(post.slug)}
                         aria-label={post.data.title}
+                        data-archive-tags={JSON.stringify(post.data.tags)}
+                        data-archive-category={post.data.category || ""}
                         class="group btn-plain !block h-10 w-full rounded-lg hover:text-[initial]"
                 >
                     <div class="flex flex-row justify-start items-center h-full">
@@ -132,8 +91,7 @@ onMount(async () => {
                      group-hover:translate-x-1 transition-all group-hover:text-[var(--primary)]
                      text-75 pr-8 whitespace-nowrap overflow-ellipsis overflow-hidden"
                         >
-                            {#if titleSplitConfig.enable && splitTitle(post.data.title)}
-                                {@const parts = splitTitle(post.data.title)}
+                            {#if parts}
                                 <span class="font-bold">{parts.prefix}</span><span class="font-bold">{parts.separator}</span><span class="font-normal" style="opacity: {titleSplitConfig.opacity}">{parts.suffix}</span>
                             {:else}
                                 {post.data.title}
@@ -153,3 +111,8 @@ onMount(async () => {
         </div>
     {/each}
 </div>
+
+<style>
+  /* 筛选时覆盖条目上的 Tailwind !block。 */
+  #archive-list :global([hidden]) { display: none !important; }
+</style>

@@ -108,6 +108,27 @@ function drawOne(p: P) {
 	ctx.restore();
 }
 
+// 物理坐标仍用 CSS 像素，只有绘图缓冲区按屏幕像素密度放大。
+function resizeCanvas() {
+	if (!ctx) return;
+	const width = canvas.clientWidth;
+	if (!width) return;
+	const scale = Math.max(2, window.devicePixelRatio || 1);
+	const pixelWidth = Math.round(width * scale);
+	const pixelHeight = Math.round(H * scale);
+	if (cW === width && canvas.width === pixelWidth && canvas.height === pixelHeight) return;
+
+	if (width !== cW) {
+		for (const p of particles) p.x *= width / cW;
+		cW = width;
+	}
+	canvas.width = pixelWidth;
+	canvas.height = pixelHeight;
+	ctx.setTransform(pixelWidth / cW, 0, 0, pixelHeight / H, 0, 0);
+	// 改变缓冲区尺寸会清空画布，静止的爱心也要重绘。
+	for (const p of particles) drawOne(p);
+}
+
 function step() {
 	if (!ctx) {
 		loopRunning = false;
@@ -217,10 +238,10 @@ onMount(() => {
 	ctx = canvas.getContext("2d");
 	heartPath2D = new Path2D(HEART_SVG);
 
-	// Match canvas buffer width to its rendered width
-	cW = canvas.getBoundingClientRect().width || 280;
-	canvas.width = cW;
-	canvas.height = H;
+	resizeCanvas();
+	const observer = new ResizeObserver(resizeCanvas);
+	observer.observe(canvas);
+	window.addEventListener("resize", resizeCanvas);
 
 	// Resolve --primary to an rgb() value the canvas understands
 	canvas.style.color = "var(--primary)";
@@ -228,7 +249,11 @@ onMount(() => {
 	canvas.style.color = "";
 
 	fetchCount();
-	return () => cancelAnimationFrame(rafId);
+	return () => {
+		observer.disconnect();
+		window.removeEventListener("resize", resizeCanvas);
+		cancelAnimationFrame(rafId);
+	};
 });
 </script>
 

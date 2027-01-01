@@ -304,3 +304,8 @@ html.theme-transitioning *::after {
         display: block;
     }
 }
+
+/* Expressive Code 自带展开图标，避免 Safari 的原生三角另占一行。 */
+.expressive-code .ec-section summary {
+    list-style: none;
+}
