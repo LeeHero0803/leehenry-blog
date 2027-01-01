@@ -53,19 +53,44 @@ function getApiUrl(): string {
 	);
 }
 
-function formatDate(dateStr: string): string {
-	try {
-		// FC-Lite 返回 "2026-02-19 21:43" 格式，替换空格为 T 确保跨浏览器解析正确
-		const d = new Date(dateStr.replace(" ", "T"));
-		if (isNaN(d.getTime())) return dateStr;
-		const days = Math.floor((Date.now() - d.getTime()) / 86400000);
-		if (days === 0) return "今天";
-		if (days === 1) return "昨天";
-		if (days < 7) return `${days} 天前`;
-		return d.toLocaleDateString("zh-CN", { month: "short", day: "numeric" });
-	} catch {
+// FC-Lite 返回北京时间（如 2026-12-31 20:26），只比较日历日期。
+const DAY_MS = 86_400_000;
+const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
+let dateTimer: number | undefined;
+
+function formatDate(dateStr: string, now = Date.now()): string {
+	const ymd = dateStr.slice(0, 10);
+	const date = new Date(`${ymd}T00:00:00Z`);
+	if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== ymd) {
 		return dateStr;
 	}
+	const today = Math.floor((now + BEIJING_OFFSET_MS) / DAY_MS);
+	const days = today - date.getTime() / DAY_MS;
+	if (days === 0) return "今天";
+	if (days === 1) return "昨天";
+	if (days >= 2 && days < 7) return `${days} 天前`;
+	return `${date.getUTCMonth() + 1}月${date.getUTCDate()}日`;
+}
+
+function makeDateLabel(created: string): HTMLSpanElement {
+	const label = document.createElement("span");
+	label.dataset.fcCreated = created;
+	label.textContent = formatDate(created);
+	return label;
+}
+
+// 跨零点或从后台恢复时只更新日期，保留已加载的文章和随机推荐。
+function refreshDates() {
+	window.clearTimeout(dateTimer);
+	const root = document.getElementById("fcircle-root");
+	if (!root || document.hidden) return;
+	const now = Date.now();
+	root.querySelectorAll<HTMLElement>("[data-fc-created]").forEach((el) => {
+		const created = el.dataset.fcCreated;
+		if (created) el.textContent = formatDate(created, now);
+	});
+	const untilMidnight = DAY_MS - ((now + BEIJING_OFFSET_MS) % DAY_MS);
+	dateTimer = window.setTimeout(refreshDates, untilMidnight);
 }
 
 function makeCard(art: Article): HTMLElement {
@@ -98,9 +123,8 @@ function makeCard(art: Article): HTMLElement {
 	chip.appendChild(av);
 	chip.appendChild(name);
 
-	const dateEl = document.createElement("span");
+	const dateEl = makeDateLabel(art.created);
 	dateEl.className = "fcircle-card-date";
-	dateEl.textContent = formatDate(art.created);
 
 	footer.appendChild(chip);
 	footer.appendChild(dateEl);
@@ -185,8 +209,7 @@ function renderRandom(art: Article) {
 	sep.className = "fcircle-random-sep";
 	sep.textContent = "·";
 
-	const date = document.createElement("span");
-	date.textContent = formatDate(art.created);
+	const date = makeDateLabel(art.created);
 
 	meta.appendChild(av);
 	meta.appendChild(author);
@@ -241,6 +264,7 @@ async function init() {
 		}
 
 		renderBatch();
+		refreshDates();
 
 		if (statsEl && data.statistical_data) {
 			const s = data.statistical_data;
@@ -257,6 +281,8 @@ async function init() {
 	}
 }
 
+document.addEventListener("visibilitychange", refreshDates);
+window.addEventListener("pageshow", refreshDates);
 init();
 
 const setup = () => {
@@ -266,6 +292,7 @@ const setup = () => {
 	window.swup?.hooks?.on(
 		"content:replace",
 		() => {
+			window.clearTimeout(dateTimer);
 			document.getElementById("fcircle-more")?.remove();
 		},
 		{ before: true },
